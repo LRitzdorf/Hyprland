@@ -349,7 +349,9 @@ void CCursorManager::updateTheme() {
     m_cursorScale = highestScale;
 
     if (*PUSEHYPRCURSOR) {
-        m_currentStyleInfo.size = std::round(m_size * highestScale);
+        // X cursor pixels are logical pixels (Xwayland attaches them at buffer scale 1),
+        // so the XWayland root cursor must be m_size px, not m_size * highestScale.
+        m_currentStyleInfo.size = sc<unsigned int>(m_size);
 
         // Retain the representative style for XWayland even if all outputs are below 1x.
         m_styles.push_back(m_currentStyleInfo);
